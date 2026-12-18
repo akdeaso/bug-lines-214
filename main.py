@@ -23,6 +23,8 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a single line")
     if any(ord(ch) < 32 for ch in text):
         raise ValueError("entry must not contain control characters")
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
     if not 1 <= len(text) <= 200:
         raise ValueError("entry must be 1-200 characters")
 
